@@ -146,10 +146,16 @@
                             </div>                             
                         </div>                         
                         <!-- CONTROLS (działają dla obu carouselów) -->                         
-                        <div class="d-flex justify-content-center gap-3 mb-4"> 
+                        <div class="d-none d-lg-flex justify-content-center gap-3 mb-4"> 
                             <button class="carousel-control-prev position-relative" type="button" data-bs-target="#projectsCarouselDesktop" data-bs-slide="prev"> <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span> <span class="visually-hidden">Vorige</span> 
                             </button>                             
                             <button class="carousel-control-next position-relative" type="button" data-bs-target="#projectsCarouselDesktop" data-bs-slide="next"> <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span> <span class="visually-hidden">Volgende</span> 
+                            </button>                             
+                        </div>                         
+                        <div class="d-flex d-lg-none justify-content-center gap-3 mb-4"> 
+                            <button class="carousel-control-prev position-relative" type="button" data-bs-target="#projectsCarouselMobile" data-bs-slide="prev"> <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span> <span class="visually-hidden">Vorige</span> 
+                            </button>                             
+                            <button class="carousel-control-next position-relative" type="button" data-bs-target="#projectsCarouselMobile" data-bs-slide="next"> <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span> <span class="visually-hidden">Volgende</span> 
                             </button>                             
                         </div>                         
                         <!-- ===================== -->                         
@@ -864,12 +870,12 @@
                     </div>                     
                 </section>
                 <!-- MODAL -->
-                <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+                <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
                     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h5 class="modal-title" id="projectModalTitle"></h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
                             </div>
                             <div class="modal-body">
                                 <!-- OPIS NAJPIERW -->
@@ -889,16 +895,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
   modal.addEventListener('show.bs.modal', function (event) {
     const img = event.relatedTarget;
+    if (!img) return;
     modal.querySelector('#projectModalTitle').textContent = img.dataset.title;
     modal.querySelector('#projectModalDesc').textContent = img.dataset.desc;
     modal.querySelector('#projectModalImg').src = img.src;
+    modal.querySelector('#projectModalImg').alt = img.alt || '';
   });
 });
 </script>
                 <!-- CONTACT -->
-                <div id="contact" class="pt-2"></div>
-                <div class="row featurette">
-</div>
                 <hr class="featurette-divider">
             </div>
             <!-- CONTACT -->
@@ -962,58 +967,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 <p class="float-end"><a href="#home">Back to top</a></p>
                 <p>© 2017-2026 SKL Bedrijf · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
             </footer>
-            <!-- Project Modal -->
-            <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-lg modal-dialog-centered">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="projectModalLabel">Project</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten"></button>
-                        </div>
-                        <div class="modal-body">
-                            <img id="projectModalImg" src="" class="img-fluid rounded mb-3" alt="Project foto">
-                            <p id="projectModalDesc" class="mb-0"></p>
-                        </div>
-                        <div class="modal-footer"><a href="#contact" class="btn btn-primary" data-bs-dismiss="modal">Vraag offerte</a>
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Sluiten</button>
-                        </div>
-                    </div>
-                </div>
             </div>
         </main>
         <script src="assets/js/popper.min.js"></script>
         <script src="bootstrap/js/bootstrap.min.js"></script>
-        <script>
-            (function () {
-                var modal = document.getElementById('projectModal');
-                if (!modal) return;
-
-                modal.addEventListener('show.bs.modal', function (event) {
-                    var trigger = event.relatedTarget;
-                    if (!trigger) return;
-
-                    var title = trigger.getAttribute('data-bs-title') || 'Project';
-                    var desc = trigger.getAttribute('data-bs-desc') || '';
-                    var img = trigger.getAttribute('data-bs-img') || '';
-
-                    var label = modal.querySelector('#projectModalLabel');
-                    var modalImg = modal.querySelector('#projectModalImg');
-                    var modalDesc = modal.querySelector('#projectModalDesc');
-
-                    if (label) label.textContent = title;
-                    if (modalImg) {
-                        modalImg.src = img;
-                        modalImg.alt = title;
-                    }
-                    if (modalDesc) modalDesc.textContent = desc;
-                });
-
-                modal.addEventListener('hidden.bs.modal', function () {
-                    var modalImg = modal.querySelector('#projectModalImg');
-                    if (modalImg) modalImg.src = '';
-                });
-            })();
-        </script>
         <!-- Source: :contentReference[oaicite:0]{index=0} -->
     </body>
 </html>
